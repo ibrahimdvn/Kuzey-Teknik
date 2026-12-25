@@ -347,21 +347,6 @@ npm run e2e
 
 ---
 
-## 🚀 Gelecek Özellikler (Roadmap)
-
-- [ ] 📱 Native mobil uygulama (React Native)
-- [ ] 📧 E-posta bildirimleri
-- [ ] 📱 SMS bildirimleri
-- [ ] 📊 Gelişmiş istatistikler & PDF raporları
-- [ ] 👥 Çoklu yönetici + rol yönetimi
-- [ ] 🌙 Dark mode
-- [ ] 🌍 Multi-dil desteği
-- [ ] 📸 Fotoğraf galerisi
-- [ ] 💾 Otomatik yedekleme
-- [ ] 📱 Push notifications
-
----
-
 ## 🎓 Referanslar & İlham
 
 - [Plane](https://github.com/makeplane/plane) - Proje yönetimi UX
@@ -372,7 +357,7 @@ npm run e2e
 
 <div align="center">
 
-**Made with ❤️ by Ibrahim Duvvn**
+**Made with ❤️ by İbrahim Can Düven **
 
 ⭐ **Bu projeyi beğendiysen, yıldız vermeyi unutma!**
 
