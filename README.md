@@ -1,4 +1,4 @@
-<h1 align="center">🛠️ Kuzey Teknik - Service & Repair Tracking System</h1>
+<h1 align="center">Kuzey Teknik</h1>
 
 <h2 align="center"><kbd>&nbsp;&nbsp;DEMO&nbsp;&nbsp;</kbd></h2>
 
@@ -7,13 +7,12 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
-  <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-7.1-blue" alt="TypeScript"></a>
-  <a href="https://react.dev"><img src="https://img.shields.io/badge/React-19.3-61dafb?logo=react" alt="React"></a>
-  <a href="https://expressjs.com"><img src="https://img.shields.io/badge/Express-5.3-90c53f?logo=express" alt="Express"></a>
-  <a href="https://www.sqlite.org"><img src="https://img.shields.io/badge/SQLite-3-003B57?logo=sqlite" alt="SQLite"></a>
-  <a href="https://nodejs.org"><img src="https://img.shields.io/badge/Node.js-20+-68A063?logo=node.js" alt="Node.js"></a>
-  <a href="https://github.com/ibrahimdvn"><img src="https://img.shields.io/badge/GitHub-ibrahimdvn-black?logo=github" alt="GitHub"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg?style=flat-square" alt="License: MIT"></a>
+  <img src="https://img.shields.io/badge/React-19.3-193336?style=flat-square" alt="React 19.3">
+  <img src="https://img.shields.io/badge/TypeScript-7.1-2b4d52?style=flat-square" alt="TypeScript 7.1">
+  <img src="https://img.shields.io/badge/Express-5.3-193336?style=flat-square" alt="Express 5.3">
+  <img src="https://img.shields.io/badge/SQLite-3-2b4d52?style=flat-square" alt="SQLite 3">
+  <img src="https://img.shields.io/badge/Playwright-Tested-193336?style=flat-square" alt="Playwright">
 </p>
 
 ---
@@ -26,338 +25,105 @@
 
 <br>
 
-A **modern**, **fast**, and **user-friendly** web application designed for electronics and computer repair services.
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#security">Security</a>
+</p>
 
-> 📱 **Administrators** can operate the technical service desk, and **customers** can track their service records in real time.
+Kuzey Teknik is a service and repair tracking application designed for electronics and computer repair shops. The admin service desk and customer portal run on a shared ticket lifecycle and persistent SQLite database.
 
----
+### Features
 
-### ✨ Features
+| Customer portal | Admin panel |
+| --- | --- |
+| Service record creation | Service desk dashboard and live stats |
+| Status lookup via tracking code | Technician assignment and status progression |
+| Real-time status updates | Parts and labor cost tracking |
+| Customer-visible technician notes | Internal notes and audit trail |
+| Mobile-responsive layout | Safe record deletion with confirmation modal |
 
-#### 🎯 Admin Panel
-- **Dashboard**: Service desk overview (Active, In Review, Pending, Completed)
-- **Record Management**:
-  - ✅ Fast service record creation
-  - ✅ Status progression (Open → In Review → Waiting for Parts → Repaired → Delivered)
-  - ✅ Technician assignment and tracking
-  - ✅ Cost management (parts + labor)
-  - ✅ Safe deletion of erroneous records (with confirmation modal)
-- **Technician Management**: Team members, active status
-- **Technical Notes**:
-  - Customer-visible notes
-  - Internal notes (technicians only)
-  - Action history (audit trail)
-- **Live Statistics**: Real-time updates
+Ticket stages follow the strict sequence **Open → In Review → Waiting for Parts → Repaired → Delivered**. Skipping stages or moving backward is prevented on the server, and every change is logged in the action history.
 
-#### 👥 Customer Portal
-- **📝 Create Record**: Device details, issue description
-- **🔍 Tracking System**: Check status using the tracking code
-- **📊 Status Tracking**: Real-time updates
-- **💬 Customer Notes**: Notes added by the technician
-- **📱 Responsive**: Compatible with mobile, tablet, and desktop
+### Quick start
 
-#### 🔐 Security
-- **Admin Authentication**: Password-protected administrator access
-- **Session Management**: Secure session (8-hour token)
-- **CORS & Origin Validation**: Request origin verification
-- **SQL Injection Prevention**: Parameterized queries
-- **Rate Limiting**: DDoS protection (60 requests/minute)
-- **HTTPS Support**: Secure cookie settings
-
-#### ⚡ Performance
-- **Instant Updates**: All actions are live and smooth (no refresh required!)
-- **Hot Module Replacement**: Instant updates during development
-- **Responsive Design**: Mobile-first approach
-- **Accessibility**: Keyboard navigation, screen reader support
-- **TypeScript**: Type safety and IDE support
-
----
-
-### 🚀 Quick Start
-
-#### Requirements
-- **Node.js** 20+ (24 LTS recommended)
-- **npm** 10+
-
-#### Installation
+Node.js **20 or higher** (24 LTS recommended) and npm **10+** are required.
 
 ```bash
-# Clone the repository
 git clone [https://github.com/ibrahimdvn/Kuzey-Teknik.git](https://github.com/ibrahimdvn/Kuzey-Teknik.git)
 cd Kuzey-Teknik
-
-# Install dependencies
 npm ci
-
-# Run in development mode (Demo)
 npm run dev
 ```
 
-**Access:**
-- 🌐 **Frontend**: http://localhost:5173
-- 🔌 **API**: http://localhost:3001
-- 🔑 **Demo Password**: `admin123`
+| Address | Description |
+| --- | --- |
+| [localhost:5173](http://localhost:5173) | Admin service desk |
+| [localhost:5173/portal](http://localhost:5173/portal) | Customer portal |
+| [localhost:3001](http://localhost:3001) | Express API |
 
----
+The demo password in the development environment is `admin123`.
 
-### 📋 Workflow
+### Configuration
 
+| Variable | Description |
+| --- | --- |
+| `ADMIN_PASSWORD` | Production admin password (required) |
+| `DB_PATH` | SQLite file path, default `data/kuzey.sqlite` |
+| `NODE_ENV` | Runtime mode (`production`) |
+| `COOKIE_SECURE` | `true` in HTTPS environments |
+| `PORT` | API port, default `3001` |
+| `DEMO_MODE` | Passwordless demo mode for development (`false` in production) |
+
+### Architecture
+
+```mermaid
+flowchart LR
+  C[Customer portal] --> A[Express API]
+  P[Admin panel] --> A
+  A --> S[Ticket lifecycle rules]
+  S --> D[(SQLite)]
 ```
-Customer → Create Record → System Generates Tracking Code
-              ↓
-      Admin Receives It
-              ↓
- Technician Assignment + Status Progression
-              ↓
-Open → In Review → Waiting for Parts → Repaired → Delivered
-              ↓
-    Customer Tracks in Portal
+
+| Technology | Usage |
+| --- | --- |
+| React 19.3 + Vite 8.4 | Frontend interfaces and HMR |
+| TypeScript 7.1 | Strict shared domain types |
+| Express.js 5.3 | REST API, sessions, and middleware |
+| SQLite3 | Persistent tickets, notes, and audit trails |
+| Lucide React 1.96 | UI icons |
+| Playwright & `tsx --test` | E2E and unit tests |
+
+```text
+src/              Frontend (React + TypeScript)
+server/           Backend (Express API & SQLite)
+shared/           Shared domain types and constants
+tests/            Unit tests
+e2e/              Browser tests (Playwright)
+public/           Static assets
+docs/             Documentation
 ```
 
-**Features:**
-- ✅ Protection against skipping statuses or moving backward
-- ✅ All actions are recorded in the audit trail
-- ✅ Separation between customer-visible vs. internal notes
-- ✅ Cost tracking and reporting
-
----
-
-### 🔧 Environment Variables
+### Quality checks
 
 ```bash
-# Admin Password (Required in Production)
-ADMIN_PASSWORD=secure_password_here
-
-# Database path (default: data/kuzey.sqlite)
-DB_PATH=data/kuzey.sqlite
-
-# Node Environment
-NODE_ENV=production
-
-# HTTPS Support
-COOKIE_SECURE=true
-
-# API Port (default: 3001)
-PORT=3001
-
-# Demo Mode (For Development)
-DEMO_MODE=false
-```
-
-**Production Example (PowerShell):**
-```powershell
-$env:NODE_ENV = "production"
-$env:ADMIN_PASSWORD = "long-and-secure-password"
-npm run build
-npm start
-```
-
----
-
-### 📁 Project Structure
-
-```
-Kuzey-Teknik/
-├── src/                      # Frontend (React + TypeScript)
-│   ├── main.tsx             # Application entry point
-│   ├── components.tsx       # Shared UI components
-│   ├── ticket-forms.tsx     # Record forms & modals
-│   ├── api.ts               # API client
-│   └── style.css            # Global styles
-├── server/                   # Backend (Express.js)
-│   ├── index.ts             # Server entry point
-│   ├── app.ts               # API endpoints & middleware
-│   └── database.ts          # SQLite schema & queries
-├── shared/                   # Shared code
-│   └── domain.ts            # TypeScript types & constants
-├── tests/                    # Unit tests
-├── e2e/                      # Browser tests (Playwright)
-├── public/                   # Static assets
-├── docs/                     # Screenshots & documentation
-├── package.json
-├── tsconfig.json
-├── vite.config.ts
-└── README.md
-```
-
----
-
-### 🎮 Usage Guide
-
-#### 🔑 Logging into the Admin Panel
-1. Go to http://localhost:5173
-2. Enter password: `admin123` (demo) or your configured password
-3. Sign in
-
-#### ➕ Creating a New Record
-1. Click the "New service record" button
-2. Fill in customer, device, and issue details
-3. Select priority and submit
-4. ✅ Tracking code will be generated automatically
-
-#### ✏️ Updating a Record
-1. Select a record from the records list
-2. Update status, priority, and assign a technician
-3. Enter cost details
-4. Add a note (customer-visible or internal)
-5. Save 💾
-
-#### 🗑️ Deleting an Erroneous Record
-1. Scroll down in the record panel
-2. Click the "Delete record" button (red)
-3. Click "Delete record" in the confirmation modal
-4. ✅ The record is deleted immediately
-
-#### 👥 Customer Portal
-1. Go to http://localhost:5173/portal
-2. Click the "New service record" button
-3. Fill in the details and submit
-4. **⚠️ Save your tracking code!**
-5. Track your status under the record lookup option using your code
-
----
-
-### 🛠️ Tech Stack
-
-| Category | Technology |
-|----------|------------|
-| **Frontend Framework** | React 19.3 + TypeScript 7.1 |
-| **Build Tool** | Vite 8.4 |
-| **Backend Framework** | Express.js 5.3 |
-| **Runtime** | Node.js 20+ |
-| **Database** | SQLite3 |
-| **UI Icons** | Lucide React 1.96 |
-| **Styling** | CSS3 (Grid, Flexbox, Mobile-first) |
-| **Testing** | Playwright, tsx --test |
-| **Type Safety** | TypeScript strict mode |
-
----
-
-### 📚 API Endpoints
-
-#### Authentication
-```
-POST   /api/login              Admin login
-POST   /api/logout             Close session
-POST   /api/demo-session       Start demo session
-GET    /api/session            Check session status
-```
-
-#### Records
-```
-GET    /api/tickets            List all records
-GET    /api/tickets/:id        Get record details
-POST   /api/tickets            Create new record
-PATCH  /api/tickets/:id        Update record
-DELETE /api/tickets/:id        Delete record
-POST   /api/tickets/:id/notes  Add note
-```
-
-#### Tracking (Customer Lookup)
-```
-POST   /api/track              Query by tracking code
-```
-
-#### Technicians
-```
-GET    /api/technicians        List technicians
-POST   /api/technicians        Add technician
-PATCH  /api/technicians/:id    Update technician
-```
-
----
-
-### 🧪 Test & Build
-
-```bash
-# TypeScript type check
 npm run typecheck
-
-# Unit tests
 npm run test
-
-# E2E tests (Playwright)
 npm run e2e
-
-# Production build
 npm run build
-
-# Production server
 npm start
 ```
 
-**E2E tests with Edge:**
-```powershell
-$env:PLAYWRIGHT_CHANNEL = "msedge"
-npm run e2e
-```
+### Security
 
----
+Admin endpoints are protected by password authentication and 8-hour HttpOnly sessions. The API enforces CORS/origin validation, parameterized SQL queries (SQL injection prevention), and rate limiting (60 requests/minute). In production, enable HTTPS (`COOKIE_SECURE=true`) and set a strong `ADMIN_PASSWORD`.
 
-### 📊 Status Lifecycle
+### Design, sources & license
 
-```
-┌──────────────────────────────────────────────────────────┐
-│                     RECORD LIFECYCLE                     │
-├──────────────────────────────────────────────────────────┤
-│                                                          │
-│  Open  →  In Review  →  Waiting for Parts  →  Repaired   │
-│                                                  ↓       │
-│                                              Delivered   │
-│                                                          │
-│  ✅ Skipping statuses is prevented                       │
-│  ✅ Moving backward is prevented                         │
-│  ✅ Every transition is recorded in history              │
-│                                                          │
-└──────────────────────────────────────────────────────────┘
-```
+Petrol (`#193336`) and orange alert accents with Inter and IBM Plex Mono typography form the interface. Inspired by [Plane](https://github.com/makeplane/plane), [shadcn-admin](https://github.com/satnaing/shadcn-admin), and [Chatwoot](https://github.com/chatwoot/chatwoot).
 
----
-
-### 🎨 Visual Design
-
-- **Color Palette**: Petrol (#193336) + Orange alerts
-- **Typography**: Inter (UI), IBM Plex Mono (Codes)
-- **Layout**: CSS Grid + Flexbox, Mobile-first
-- **Responsive**: Tables transform into cards on narrow screens
-- **Accessibility**: WCAG compliant, Keyboard navigation
-
----
-
-### 🌟 Highlighted Features
-
-| Feature | Description |
-|---------|-------------|
-| **Instant Updates** | The list updates immediately after deletion |
-| **Code Protection** | Reminds customers to save their code in the portal |
-| **Demo Mode** | Passwordless login during development |
-| **Hot Reload** | CSS and JS changes refresh instantly |
-| **Multiple Note Types** | Customer-visible and internal notes |
-| **Action History** | All changes are logged |
-| **Responsive Tables** | Transform into cards on mobile |
-
----
-
-### 📝 License
-
-This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
-
----
-
-### 🤝 Support & Contact
-
-- 🐛 **Bug Reports**: [Issues](https://github.com/ibrahimdvn/Kuzey-Teknik/issues)
-- 💡 **Suggestions**: [Discussions](https://github.com/ibrahimdvn/Kuzey-Teknik/discussions)
-- 📧 **Email**: ibrahimdvn@example.com
-- 🔗 **GitHub**: [@ibrahimdvn](https://github.com/ibrahimdvn)
-
----
-
-### 🎓 References & Inspiration
-
-- [Plane](https://github.com/makeplane/plane) - Project management UX
-- [shadcn-admin](https://github.com/satnaing/shadcn-admin) - Admin dashboard design
-- [Chatwoot](https://github.com/chatwoot/chatwoot) - Customer communication
+This project is licensed under the **MIT License**. See [LICENSE](LICENSE) for details.
 
 </details>
 
@@ -371,337 +137,104 @@ This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) f
 
 <br>
 
-Elektronik ve bilgisayar servisleri için tasarlanmış, **modern**, **hızlı** ve **kullanıcı dostu** bir web uygulamasıdır. 
+<p align="center">
+  <a href="#özellikler">Özellikler</a> ·
+  <a href="#hızlı-başlangıç">Hızlı başlangıç</a> ·
+  <a href="#mimari">Mimari</a> ·
+  <a href="#güvenlik">Güvenlik</a>
+</p>
 
-> 📱 **Yöneticiler** teknik servisi işletebilir, **müşteriler** kendi servis kayıtlarını gerçek zamanlı takip edebilir.
+Kuzey Teknik, elektronik ve bilgisayar servisleri için geliştirilmiş bir servis ve arıza takip uygulamasıdır. Yönetici servis masası ve müşteri portalı ortak bir kayıt yaşam döngüsü ve kalıcı SQLite veritabanı üzerinde çalışır.
 
----
+### Özellikler
 
-### ✨ Özellikler
+| Müşteri portalı | Yönetici paneli |
+| --- | --- |
+| Cihaz ve arıza kaydı oluşturma | Servis masası özeti ve canlı istatistikler |
+| Takip koduyla durum sorgulama | Teknisyen atama ve durum ilerletme |
+| Gerçek zamanlı durum güncellemeleri | Parça ve işçilik maliyet takibi |
+| Müşteriye görünür teknik notlar | İç notlar ve işlem geçmişi (audit trail) |
+| Mobil uyumlu arayüz | Onay modallı güvenli kayıt silme |
 
-#### 🎯 Yönetici Paneli
-- **Dashboard**: Servis masası özeti (Aktif, İnceleme, Bekleyen, Tamamlanan)
-- **Kayıt Yönetimi**: 
-  - ✅ Hızlı servis kaydı oluşturma
-  - ✅ Durum ilerletme (Açık → İnceleniyor → Parça Bekliyor → Onarıldı → Teslim Edildi)
-  - ✅ Teknisyen atama ve takip
-  - ✅ Maliyet yönetimi (parça + işçilik)
-  - ✅ Hatalı kayıtları güvenli silme (onay modalı ile)
-- **Teknisyen Yönetimi**: Ekip üyeleri, aktiflik durumu
-- **Teknik Notları**: 
-  - Müşteriye görünür notlar
-  - İç notlar (sadece teknisyenler)
-  - İşlem geçmişi (audit trail)
-- **Canlı İstatistikler**: Gerçek zamanlı güncellemeler
+Kayıt aşamaları **Açık → İnceleniyor → Parça Bekliyor → Onarıldı → Teslim Edildi** sırasını izler. Durum atlama ve geriye geçiş sunucu tarafında engellenir; her değişiklik işlem geçmişine kaydedilir.
 
-#### 👥 Müşteri Portalı
-- **📝 Kayıt Oluşturma**: Cihaz bilgileri, arıza açıklaması
-- **🔍 Takip Sistemi**: Takip kodunu kullanarak durumunu sorgulama
-- **📊 Durum Takibi**: Gerçek zamanlı güncellemeler
-- **💬 Müşteri Notları**: Teknisyen tarafından eklenen notlar
-- **📱 Responsive**: Mobil, tablet, masaüstü uyumlu
+### Hızlı başlangıç
 
-#### 🔐 Güvenlik
-- **Admin Authentication**: Şifre korumalı yönetici erişimi
-- **Session Management**: Güvenli oturum (8 saatlik token)
-- **CORS & Origin Validation**: İstek kaynağı doğrulaması
-- **SQL Injection Prevention**: Parameterized queries
-- **Rate Limiting**: DDoS koruması (60 istek/dakika)
-- **HTTPS Support**: Secure cookie ayarları
-
-#### ⚡ Performans
-- **Anlık Güncellemeler**: Tüm işlemler canlı ve akıcı (yenilemeye gerek yok!)
-- **Hot Module Replacement**: Geliştirme sırasında anlık değişiklik
-- **Responsive Design**: Mobile-first yaklaşım
-- **Erişilebilirlik**: Keyboard navigation, screen reader desteği
-- **TypeScript**: Tip güvenliği ve IDE desteği
-
----
-
-### 🚀 Hızlı Başlangıç
-
-#### Gereksinimler
-- **Node.js** 20+ (24 LTS önerilir)
-- **npm** 10+
-
-#### Kurulum
+Node.js **20 veya üzeri** (24 LTS önerilir) ve npm **10+** gereklidir.
 
 ```bash
-# Repository'yi klonla
 git clone [https://github.com/ibrahimdvn/Kuzey-Teknik.git](https://github.com/ibrahimdvn/Kuzey-Teknik.git)
 cd Kuzey-Teknik
-
-# Bağımlılıkları yükle
 npm ci
-
-# Geliştirme modunda çalıştır (Demo)
 npm run dev
 ```
 
-**Erişim:**
-- 🌐 **Frontend**: http://localhost:5173
-- 🔌 **API**: http://localhost:3001
-- 🔑 **Demo Şifresi**: `admin123`
+| Adres | Açıklama |
+| --- | --- |
+| [localhost:5173](http://localhost:5173) | Yönetici servis masası |
+| [localhost:5173/portal](http://localhost:5173/portal) | Müşteri portalı |
+| [localhost:3001](http://localhost:3001) | Express API |
 
----
+Geliştirme ortamındaki demo parolası `admin123` değeridir.
 
-### 📋 İş Akışı
+### Yapılandırma
 
+| Değişken | Açıklama |
+| --- | --- |
+| `ADMIN_PASSWORD` | Üretim yönetici parolası (zorunlu) |
+| `DB_PATH` | SQLite dosya yolu, varsayılan `data/kuzey.sqlite` |
+| `NODE_ENV` | Çalışma ortamı (`production`) |
+| `COOKIE_SECURE` | HTTPS ortamında `true` |
+| `PORT` | API portu, varsayılan `3001` |
+| `DEMO_MODE` | Geliştirme için şifresiz demo modu (üretimde `false`) |
+
+### Mimari
+
+```mermaid
+flowchart LR
+  C[Müşteri portalı] --> A[Express API]
+  P[Yönetici paneli] --> A
+  A --> S[Kayıt yaşam döngüsü]
+  S --> D[(SQLite)]
 ```
-Müşteri → Kayıt Oluştur → Sistem Takip Kodu Üret
-              ↓
-        Yönetici Alır
-              ↓
-    Teknisyen Atama + Durum Ilerletme
-              ↓
-  Açık → İnceleniyor → Parça Bekliyor → Onarıldı → Teslim Edildi
-              ↓
-        Müşteri Portal'da Takip Eder
+
+| Teknoloji | Kullanım |
+| --- | --- |
+| React 19.3 + Vite 8.4 | Ön yüz arayüzleri ve HMR |
+| TypeScript 7.1 | Ortak katı alan tipleri |
+| Express.js 5.3 | REST API, oturumlar ve ara katmanlar |
+| SQLite3 | Kalıcı kayıt, not ve işlem geçmişi |
+| Lucide React 1.96 | Arayüz simgeleri |
+| Playwright ve `tsx --test` | E2E ve birim testleri |
+
+```text
+src/              Ön yüz (React + TypeScript)
+server/           Arka uç (Express API ve SQLite)
+shared/           Ortak alan tipleri ve sabitler
+tests/            Birim testleri
+e2e/              Tarayıcı testleri (Playwright)
+public/           Statik dosyalar
+docs/             Dokümantasyon
 ```
 
-**Özellikler:**
-- ✅ Durum atlamaya ve geriye geçişe karşı koruma
-- ✅ Tüm işlemler işlem geçmişinde kaydedilir
-- ✅ Müşteriye görünür vs. İç not ayrımı
-- ✅ Maliyet takibi ve raporlama
-
----
-
-### 🔧 Ortam Değişkenleri
+### Kalite kontrolleri
 
 ```bash
-# Admin Şifresi (Production'da zorunlu)
-ADMIN_PASSWORD=güvenli_şifre_buraya
-
-# Veritabanı yolu (varsayılan: data/kuzey.sqlite)
-DB_PATH=data/kuzey.sqlite
-
-# Node Ortamı
-NODE_ENV=production
-
-# HTTPS Desteği
-COOKIE_SECURE=true
-
-# API Port (varsayılan: 3001)
-PORT=3001
-
-# Demo Modu (Geliştirme için)
-DEMO_MODE=false
-```
-
-**Production Örneği (PowerShell):**
-```powershell
-$env:NODE_ENV = "production"
-$env:ADMIN_PASSWORD = "uzun-ve-güvenli-parola"
-npm run build
-npm start
-```
-
----
-
-### 📁 Proje Yapısı
-
-```
-Kuzey-Teknik/
-├── src/                      # Frontend (React + TypeScript)
-│   ├── main.tsx             # Application entry point
-│   ├── components.tsx       # Shared UI components
-│   ├── ticket-forms.tsx     # Record forms & modals
-│   ├── api.ts               # API client
-│   └── style.css            # Global styles
-├── server/                   # Backend (Express.js)
-│   ├── index.ts             # Server entry point
-│   ├── app.ts               # API endpoints & middleware
-│   └── database.ts          # SQLite schema & queries
-├── shared/                   # Shared code
-│   └── domain.ts            # TypeScript types & constants
-├── tests/                    # Unit tests
-├── e2e/                      # Browser tests (Playwright)
-├── public/                   # Static assets
-├── docs/                     # Screenshots & documentation
-├── package.json
-├── tsconfig.json
-├── vite.config.ts
-└── README.md
-```
-
----
-
-### 🎮 Kullanım Rehberi
-
-#### 🔑 Yönetici Paneline Giriş
-1. http://localhost:5173 adresine git
-2. Şifre gir: `admin123` (demo) veya tanımladığın şifre
-3. Oturum aç
-
-#### ➕ Yeni Kayıt Oluşturma
-1. "Yeni servis kaydı" butonuna tıkla
-2. Müşteri, cihaz ve arıza bilgilerini doldur
-3. Öncelik seç ve gönder
-4. ✅ Takip kodu otomatik oluşturulacak
-
-#### ✏️ Kayıt Güncelleme
-1. Kayıtlar listesinden bir kaydı seç
-2. Durum, öncelik, teknisyen ata
-3. Maliyet bilgilerini gir
-4. Not ekle (müşteriye görünür veya iç not)
-5. Kaydet 💾
-
-#### 🗑️ Hatalı Kayıt Silme
-1. Kayıt panelinde aşağı scroll et
-2. "Kaydı sil" butonuna tıkla (kırmızı)
-3. Onay modalında "Kaydı sil" seçeneğine tıkla
-4. ✅ Kayıt anında silinir
-
-#### 👥 Müşteri Portalı
-1. http://localhost:5173/portal adresine git
-2. "Yeni servis kaydı" butonuna tıkla
-3. Bilgileri doldur ve gönder
-4. **⚠️ Takip kodunu sakla!**
-5. Kodla "Servis kaydı sorgulanabilir" seçeneğinde durumunu takip et
-
----
-
-### 🛠️ Teknoloji Stack
-
-| Kategori | Teknoloji |
-|----------|-----------|
-| **Frontend Framework** | React 19.3 + TypeScript 7.1 |
-| **Build Tool** | Vite 8.4 |
-| **Backend Framework** | Express.js 5.3 |
-| **Runtime** | Node.js 20+ |
-| **Database** | SQLite3 |
-| **UI Icons** | Lucide React 1.96 |
-| **Styling** | CSS3 (Grid, Flexbox, Mobile-first) |
-| **Testing** | Playwright, tsx --test |
-| **Type Safety** | TypeScript strict mode |
-
----
-
-### 📚 API Endpoints
-
-#### Authentication
-```
-POST   /api/login              Yönetici girişi
-POST   /api/logout             Oturumu kapat
-POST   /api/demo-session       Demo oturum aç
-GET    /api/session            Oturum durumunu kontrol
-```
-
-#### Records (Kayıtlar)
-```
-GET    /api/tickets            Tüm kayıtları listele
-GET    /api/tickets/:id        Kayıt detaylarını getir
-POST   /api/tickets            Yeni kayıt oluştur
-PATCH  /api/tickets/:id        Kayıt güncelle
-DELETE /api/tickets/:id        Kayıt sil
-POST   /api/tickets/:id/notes  Not ekle
-```
-
-#### Tracking (Müşteri Takibi)
-```
-POST   /api/track              Takip koduylasorgu
-```
-
-#### Technicians (Teknisyenler)
-```
-GET    /api/technicians        Teknisyen listesi
-POST   /api/technicians        Teknisyen ekle
-PATCH  /api/technicians/:id    Teknisyen güncelle
-```
-
----
-
-### 🧪 Test & Build
-
-```bash
-# TypeScript tip kontrolü
 npm run typecheck
-
-# Birim testleri
 npm run test
-
-# E2E testleri (Playwright)
 npm run e2e
-
-# Production build
 npm run build
-
-# Production sunucusu
 npm start
 ```
 
-**Edge ile E2E testleri:**
-```powershell
-$env:PLAYWRIGHT_CHANNEL = "msedge"
-npm run e2e
-```
+### Güvenlik
 
----
+Yönetici uçları parola doğrulaması ve 8 saatlik HttpOnly oturumlarla korunur. API; CORS/origin doğrulaması, parametreli SQL sorguları (SQL injection koruması) ve hız sınırlama (60 istek/dakika) uygular. Üretimde HTTPS (`COOKIE_SECURE=true`) etkinleştirin ve güçlü bir `ADMIN_PASSWORD` belirleyin.
 
-### 📊 Durum Geçişi
+### Tasarım, kaynaklar ve lisans
 
-```
-┌──────────────────────────────────────────────────────────┐
-│                    KAYIT YAŞAM DÖNGÜSÜ                   │
-├──────────────────────────────────────────────────────────┤
-│                                                          │
-│  Açık  →  İnceleniyor  →  Parça Bekliyor  →  Onarıldı   │
-│                                               ↓          │
-│                                         Teslim Edildi    │
-│                                                          │
-│  ✅ Durum atlaması engellenir                            │
-│  ✅ Geriye geçiş engellenir                              │
-│  ✅ Her geçiş işlem geçmişine kaydedilir               │
-│                                                          │
-└──────────────────────────────────────────────────────────┘
-```
-
----
-
-### 🎨 Görsel Tasarım
-
-- **Renk Paleti**: Petrol rengi (#193336) + Turuncu uyarılar
-- **Tipografi**: Inter (UI), IBM Plex Mono (Kodlar)
-- **Layout**: CSS Grid + Flexbox, Mobile-first
-- **Responsive**: Dar ekranlarda tablolar → kartlara dönüşür
-- **Erişilebilirlik**: WCAG uyumlu, Keyboard navigation
-
----
-
-### 🌟 Öne Çıkan Özellikler
-
-| Özellik | Açıklama |
-|---------|----------|
-| **Anlık Güncellemeler** | Silme işleminden sonra liste anında güncellenir |
-| **Kod Koruma** | Müşteri portalında kod saklamayı hatırlatır |
-| **Demo Modu** | Geliştirme sırasında şifresiz giriş |
-| **Hot Reload** | CSS ve JS değişiklikleri anlık yenilenir |
-| **Çoklu Not Türü** | Müşteriye görünür ve iç notlar |
-| **İşlem Geçmişi** | Tüm değişiklikler kayıtlı |
-| **Responsive Tables** | Mobilde kartlara dönüşür |
-
----
-
-### 📝 Lisans
+Petrol yeşili (`#193336`) ve turuncu vurgu renkleri ile Inter ve IBM Plex Mono tipografisi arayüz kimliğini oluşturur. [Plane](https://github.com/makeplane/plane), [shadcn-admin](https://github.com/satnaing/shadcn-admin) ve [Chatwoot](https://github.com/chatwoot/chatwoot) yaklaşımından ilham alınmıştır.
 
 Bu proje **MIT Lisansı** altında lisanslanmıştır. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
-
----
-
-### 🤝 Destek & İletişim
-
-- 🐛 **Bug Raporu**: [Issues](https://github.com/ibrahimdvn/Kuzey-Teknik/issues)
-- 💡 **Önerileri**: [Discussions](https://github.com/ibrahimdvn/Kuzey-Teknik/discussions)
-- 📧 **Email**: ibrahimdvn@example.com
-- 🔗 **GitHub**: [@ibrahimdvn](https://github.com/ibrahimdvn)
-
----
-
-### 🎓 Referanslar & İlham
-
-- [Plane](https://github.com/makeplane/plane) - Proje yönetimi UX
-- [shadcn-admin](https://github.com/satnaing/shadcn-admin) - Admin dashboard tasarımı
-- [Chatwoot](https://github.com/chatwoot/chatwoot) - Müşteri iletişimi
 
 </details>
