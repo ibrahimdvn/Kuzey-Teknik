@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-UNLICENSED-red.svg" alt="License: UNLICENSED"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License: MIT"></a>
   <a href="https://www.typescriptlang.org/"><img src="https://img.shields.io/badge/TypeScript-7.1-blue" alt="TypeScript"></a>
   <a href="https://react.dev"><img src="https://img.shields.io/badge/React-19.3-61dafb?logo=react" alt="React"></a>
   <a href="https://expressjs.com"><img src="https://img.shields.io/badge/Express-5.3-90c53f?logo=express" alt="Express"></a>
@@ -29,18 +29,6 @@
 A **modern**, **fast**, and **user-friendly** web application designed for electronics and computer repair services.
 
 > 📱 **Administrators** can operate the technical service desk, and **customers** can track their service records in real time.
-
-<div align="center">
-
-![Kuzey Teknik service desk](docs/servis-masasi.png)
-
-**Admin Panel - Service Desk**
-
-![Kuzey Teknik customer portal](docs/musteri-portali.png)
-
-**Customer Portal - Status Tracking**
-
-</div>
 
 ---
 
@@ -352,7 +340,7 @@ npm run e2e
 
 ### 📝 License
 
-**UNLICENSED** - All commercial rights reserved.
+This project is licensed under the **MIT License**. See the [LICENSE](LICENSE) file for details.
 
 ---
 
@@ -386,18 +374,6 @@ npm run e2e
 Elektronik ve bilgisayar servisleri için tasarlanmış, **modern**, **hızlı** ve **kullanıcı dostu** bir web uygulamasıdır. 
 
 > 📱 **Yöneticiler** teknik servisi işletebilir, **müşteriler** kendi servis kayıtlarını gerçek zamanlı takip edebilir.
-
-<div align="center">
-
-![Kuzey Teknik servis masası](docs/servis-masasi.png)
-
-**Yönetim Paneli - Servis Masası**
-
-![Kuzey Teknik müşteri portalı](docs/musteri-portali.png)
-
-**Müşteri Portalı - Durum Takibi**
-
-</div>
 
 ---
 
@@ -612,7 +588,7 @@ POST   /api/demo-session       Demo oturum aç
 GET    /api/session            Oturum durumunu kontrol
 ```
 
-### Records (Kayıtlar)
+#### Records (Kayıtlar)
 ```
 GET    /api/tickets            Tüm kayıtları listele
 GET    /api/tickets/:id        Kayıt detaylarını getir
@@ -709,7 +685,7 @@ npm run e2e
 
 ### 📝 Lisans
 
-**UNLICENSED** - Ticari kullanım hakkı saklıdır.
+Bu proje **MIT Lisansı** altında lisanslanmıştır. Ayrıntılar için [LICENSE](LICENSE) dosyasına bakın.
 
 ---
 
